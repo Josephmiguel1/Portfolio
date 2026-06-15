@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joseph Miguel Chibuzor — Marketing Automation Specialist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --color-bg: #ffffff;
+      --color-bg-secondary: #f5f5f3;
+      --color-text-primary: #1a1a18;
+      --color-text-secondary: #5f5e5a;
+      --color-text-tertiary: #888780;
+      --color-border: rgba(0,0,0,0.12);
+      --color-border-strong: rgba(0,0,0,0.2);
+      --color-blue-bg: #E6F1FB;
+      --color-blue-text: #185FA5;
+      --color-green-bg: #E1F5EE;
+      --color-green-text: #0F6E56;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-xl: 16px;
+      --font: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-bg: #1c1c1a;
+        --color-bg-secondary: #252523;
+        --color-text-primary: #f0ede8;
+        --color-text-secondary: #b4b2a9;
+        --color-text-tertiary: #888780;
+        --color-border: rgba(255,255,255,0.1);
+        --color-border-strong: rgba(255,255,255,0.2);
+        --color-blue-bg: #0c2d4a;
+        --color-blue-text: #85B7EB;
+        --color-green-bg: #04342c;
+        --color-green-text: #5DCAA5;
+      }
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--color-bg);
+      color: var(--color-text-primary);
+      line-height: 1.7;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    /* Hero */
+    .hero { margin-bottom: 2.5rem; }
+    .hero-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-blue-text);
+      background: var(--color-blue-bg);
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 1rem;
+    }
+    .hero-name {
+      font-size: 36px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.02em;
+    }
+    .hero-bio {
+      font-size: 15px;
+      color: var(--color-text-secondary);
+      max-width: 580px;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+    .hero-divider {
+      height: 0.5px;
+      background: var(--color-border);
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 2rem 0;
+    }
+    .stat-card {
+      background: var(--color-bg-secondary);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.1rem;
+    }
+    .stat-number {
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      line-height: 1;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--color-text-secondary);
+      line-height: 1.4;
+    }
+
+    /* Section labels */
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-text-tertiary);
+      margin-bottom: 1rem;
+    }
+
+    /* What I do */
+    .do-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 2.5rem;
+    }
+    .do-item {
+      border: 0.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.1rem;
+    }
+    .do-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-text-primary);
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .do-title i { font-size: 15px; color: var(--color-blue-text); }
+    .do-desc {
+      font-size: 12px;
+      color: var(--color-text-secondary);
+      line-height: 1.55;
+    }
+
+    /* Outcome cards */
+    .outcomes { margin-bottom: 2.5rem; }
+    .outcome-card {
+      background: var(--color-bg);
+      border: 0.5px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      margin-bottom: 12px;
+      transition: border-color 0.15s;
+    }
+    .outcome-card:hover { border-color: var(--color-border-strong); }
+    .outcome-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 0.6rem;
+    }
+    .outcome-client {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--color-text-primary);
+    }
+    .outcome-niche {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--color-blue-text);
+      background: var(--color-blue-bg);
+      padding: 3px 10px;
+      border-radius: 100px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .outcome-desc {
+      font-size: 13px;
+      color: var(--color-text-secondary);
+      line-height: 1.65;
+      margin-bottom: 0.85rem;
+    }
+    .outcome-results {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .result-pill {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-green-text);
+      background: var(--color-green-bg);
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+
+    /* Tools */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-bottom: 2.5rem;
+    }
+    .tool-item {
+      background: var(--color-bg-secondary);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .tool-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--color-blue-text);
+      flex-shrink: 0;
+    }
+    .tool-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-text-primary);
+    }
+    .tool-role {
+      font-size: 11px;
+      color: var(--color-text-secondary);
+    }
+
+    /* Contact bar */
+    .contact-bar {
+      background: var(--color-bg-secondary);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .contact-cta {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--color-text-primary);
+      margin-bottom: 3px;
+    }
+    .contact-sub {
+      font-size: 12px;
+      color: var(--color-text-secondary);
+    }
+    .contact-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--color-blue-text);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 9px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: var(--font);
+    }
+    .contact-btn:hover { opacity: 0.88; }
+    .contact-btn.outline {
+      background: transparent;
+      color: var(--color-text-primary);
+      border: 0.5px solid var(--color-border-strong);
+    }
+    .contact-btn.outline:hover { background: var(--color-bg-secondary); }
+
+    /* Section spacing */
+    .section { margin-bottom: 2.5rem; }
+
+    /* Mobile */
+    @media (max-width: 560px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .do-grid { grid-template-columns: 1fr; }
+      .hero-name { font-size: 28px; }
+      .contact-bar { flex-direction: column; align-items: flex-start; }
+      .page { padding: 2rem 1.25rem 3rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Hero -->
+    <div class="hero">
+      <span class="hero-tag">Marketing Automation Specialist</span>
+      <h1 class="hero-name">Joseph Miguel Chibuzor</h1>
+      <p class="hero-bio">I build automated marketing systems that turn social media attention into booked calls and paying clients — using GoHighLevel, ManyChat, n8n, and AI. Every system I build is measured by one thing: revenue generated.</p>
+      <div class="hero-divider"></div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid section">
+      <div class="stat-card">
+        <div class="stat-number">60+</div>
+        <div class="stat-label">Qualified calls booked per month for one client</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">25%</div>
+        <div class="stat-label">Average close rate on high-ticket offers ($1K+)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">3+</div>
+        <div class="stat-label">Full automation ecosystems built end-to-end</div>
+      </div>
+    </div>
+
+    <!-- What I do -->
+    <div class="section">
+      <div class="section-label">What I do</div>
+      <div class="do-grid">
+        <div class="do-item">
+          <div class="do-title"><i class="ti ti-robot" aria-hidden="true"></i>AI-powered lead qualification</div>
+          <p class="do-desc">Build Claude AI + ManyChat + n8n pipelines that screen and qualify leads automatically before a human touches them.</p>
+        </div>
+        <div class="do-item">
+          <div class="do-title"><i class="ti ti-mail" aria-hidden="true"></i>Email & SMS automation</div>
+          <p class="do-desc">Design full GHL nurture sequences — welcome, upsell, reactivation — that move leads from cold to converted.</p>
+        </div>
+        <div class="do-item">
+          <div class="do-title"><i class="ti ti-message-circle" aria-hidden="true"></i>DM-to-call funnels</div>
+          <p class="do-desc">Turn Instagram DMs into booked discovery calls using Socratic conversation flows and automated follow-up.</p>
+        </div>
+        <div class="do-item">
+          <div class="do-title"><i class="ti ti-chart-bar" aria-hidden="true"></i>CRM buildout & pipeline design</div>
+          <p class="do-desc">Architect full GoHighLevel environments — pipelines, workflows, tags, triggers — from zero to live.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Client outcomes -->
+    <div class="section outcomes">
+      <div class="section-label">Client outcomes</div>
+
+      <div class="outcome-card">
+        <div class="outcome-header">
+          <div class="outcome-client">Fitness & Mindset Coach (Men 28–50)</div>
+          <span class="outcome-niche">Coaching</span>
+        </div>
+        <p class="outcome-desc">Built a complete ManyChat → GHL → AI qualifier system. Instagram DMs entered a Socratic conversation flow that filtered for ideal clients. Qualified leads were auto-pushed to a GHL pipeline and booked on a calendar without manual follow-up.</p>
+        <div class="outcome-results">
+          <span class="result-pill">60+ calls/month booked</span>
+          <span class="result-pill">25% close rate on $1K offer</span>
+          <span class="result-pill">Zero manual follow-up</span>
+        </div>
+      </div>
+
+      <div class="outcome-card">
+        <div class="outcome-header">
+          <div class="outcome-client">Bagzamilleon — Financial Literacy Brand</div>
+          <span class="outcome-niche">Finance & Education</span>
+        </div>
+        <p class="outcome-desc">Designed and deployed a full GHL marketing ecosystem from scratch: welcome sequences, purchase-triggered upsell flows, database reactivation campaigns, and an 8-week newsletter sequence. Also built a student loan dispute letter delivery automation.</p>
+        <div class="outcome-results">
+          <span class="result-pill">Full funnel built in GHL</span>
+          <span class="result-pill">8-week nurture sequence live</span>
+          <span class="result-pill">Upsell flow triggered on purchase</span>
+        </div>
+      </div>
+
+      <div class="outcome-card">
+        <div class="outcome-header">
+          <div class="outcome-client">Credit Repair & Business Funding Coach</div>
+          <span class="outcome-niche">Financial Services</span>
+        </div>
+        <p class="outcome-desc">Built pitch decks, service proposals, and client onboarding documents for a multi-service coaching brand. Structured marketing strategy to attract leads across credit repair, business funding, and real estate education verticals.</p>
+        <div class="outcome-results">
+          <span class="result-pill">3-product funnel strategy</span>
+          <span class="result-pill">Client acquisition system</span>
+          <span class="result-pill">Full onboarding materials</span>
+        </div>
+      </div>
+
+      <div class="outcome-card">
+        <div class="outcome-header">
+          <div class="outcome-client">5D Agency — Own Brand</div>
+          <span class="outcome-niche">Agency</span>
+        </div>
+        <p class="outcome-desc">Built cold DM outreach systems targeting coaches and consultants on Instagram. Developed AI-powered content tools including a daily marketing intelligence app. Structured client acquisition workflows used to close and onboard coaching clients.</p>
+        <div class="outcome-results">
+          <span class="result-pill">AI daily intel app launched</span>
+          <span class="result-pill">Cold outreach system built</span>
+          <span class="result-pill">Multiple clients closed via DMs</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tools -->
+    <div class="section">
+      <div class="section-label">Tools & platforms</div>
+      <div class="tools-grid">
+        <div class="tool-item">
+          <div class="tool-dot"></div>
+          <div>
+            <div class="tool-name">GoHighLevel</div>
+            <div class="tool-role">CRM & automation</div>
+          </div>
+        </div>
+        <div class="tool-item">
+          <div class="tool-dot"></div>
+          <div>
+            <div class="tool-name">ManyChat</div>
+            <div class="tool-role">IG DM flows</div>
+          </div>
+        </div>
+        <div class="tool-item">
+          <div class="tool-dot"></div>
+          <div>
+            <div class="tool-name">n8n</div>
+            <div class="tool-role">Workflow automation</div>
+          </div>
+        </div>
+        <div class="tool-item">
+          <div class="tool-dot"></div>
+          <div>
+            <div class="tool-name">Claude API</div>
+            <div class="tool-role">AI qualification</div>
+          </div>
+        </div>
+        <div class="tool-item">
+          <div class="tool-dot"></div>
+          <div>
+            <div class="tool-name">Email copywriting</div>
+            <div class="tool-role">Sequences & campaigns</div>
+          </div>
+        </div>
+        <div class="tool-item">
+          <div class="tool-dot"></div>
+          <div>
+            <div class="tool-name">SMS marketing</div>
+            <div class="tool-role">GHL SMS flows</div>
+          </div>
+        </div>
+        <div class="tool-item">
+          <div class="tool-dot"></div>
+          <div>
+            <div class="tool-name">Direct response copy</div>
+            <div class="tool-role">Sales & landing pages</div>
+          </div>
+        </div>
+        <div class="tool-item">
+          <div class="tool-dot"></div>
+          <div>
+            <div class="tool-name">Instagram DM strategy</div>
+            <div class="tool-role">Cold & warm outreach</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div class="contact-bar">
+      <div>
+        <div class="contact-cta">Open to full-time roles & relocation</div>
+        <div class="contact-sub">Available for Marketing Automation, RevOps, and Growth roles — US visa sponsorship welcome</div>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:your@email.com" class="contact-btn outline">
+          <i class="ti ti-mail" aria-hidden="true" style="font-size:15px;"></i> Email me
+        </a>
+        <a href="https://linkedin.com/in/yourprofile" class="contact-btn" target="_blank" rel="noopener">
+          <i class="ti ti-brand-linkedin" aria-hidden="true" style="font-size:15px;"></i> LinkedIn
+        </a>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
